@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI | Build a stronger career</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f8f5;
+            color: #202b28;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            background: #fff;
+            border-bottom: 1px solid #e9ede8;
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: #173d32;
+        }
+
+        .logo span {
+            color: #65977c;
+        }
+
+        .nav-text {
+            font-size: 13px;
+            color: #75817b;
+        }
+
+        .hero {
+            max-width: 850px;
+            margin: 65px auto 35px;
+            padding: 0 22px;
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 15px;
+            background: #e8f0e9;
+            color: #47755a;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            letter-spacing: -2px;
+            color: #203b31;
+            margin-bottom: 17px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: auto;
+            color: #748078;
+            font-size: 16px;
+        }
+
+        .main {
+            max-width: 850px;
+            margin: auto;
+            padding: 0 22px 70px;
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #e8ece7;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(30, 55, 40, 0.035);
+        }
+
+        .panel-heading {
+            margin-bottom: 25px;
+        }
+
+        .panel-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            color: #243c31;
+            margin-bottom: 5px;
+        }
+
+        .panel-heading p {
+            color: #89928c;
+            font-size: 13px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #34483d;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 15px;
+            border: 1px solid #dfe6df;
+            border-radius: 9px;
+            background: #fcfdfb;
+            color: #27372e;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #67977b;
+        }
+
+        textarea::placeholder {
+            color: #adb6af;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #9aa39c;
+            margin-top: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #315e49;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #254b38;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .error {
+            color: #b64d4d;
+            font-size: 13px;
+            margin-top: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        #results {
+            display: none;
+        }
+
+        .score-section {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            background: #f1f6f0;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .score-circle {
+            width: 95px;
+            height: 95px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: white;
+            border: 7px solid #a6c6aa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: #315e49;
+        }
+
+        .score-info h3 {
+            color: #315e49;
+            margin-bottom: 5px;
+        }
+
+        .score-info p {
+            font-size: 13px;
+            color: #77847a;
+        }
+
+        .result-block {
+            padding: 19px 0;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .result-block:last-child {
+            border-bottom: none;
+        }
+
+        .result-block h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            color: #315e49;
+            margin-bottom: 9px;
+        }
+
+        .result-block p,
+        .result-block ul {
+            color: #69766e;
+            font-size: 14px;
+        }
+
+        .result-block ul {
+            padding-left: 20px;
+        }
+
+        .result-block li {
+            margin-bottom: 7px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #e8ece7;
+            color: #929b94;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-text {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 45px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .score-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">career<span>ai.</span></div>
+    <div class="nav-text">A little more prepared for your next opportunity.</div>
+</nav>
+
+<section class="hero">
+    <div class="tag">YOUR CAREER, ONE STEP AT A TIME</div>
+
+    <h1>Make your next application<br>a stronger one.</h1>
+
+    <p>
+        Not sure if your resume fits the job you're applying for?
+        Let's take a closer look. Get practical feedback and
+        understand what you can improve before you apply.
+    </p>
+</section>
+
+<main class="main">
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Let's review your resume</h2>
+            <p>Share your resume and the job you're interested in.</p>
+        </div>
+
+        <div class="field">
+            <label for="resume">Your resume</label>
+            <textarea id="resume"
+                placeholder="Paste your resume here. Include your education, skills, projects and experience..."></textarea>
+            <p class="hint">Include your projects and technical skills for more useful feedback.</p>
+        </div>
+
+        <div class="field">
+            <label for="job">Job description</label>
+            <textarea id="job"
+                placeholder="Paste the job description here..."></textarea>
+            <p class="hint">Copy this from the company's careers page or job listing.</p>
+        </div>
+
+        <button id="analyzeBtn" onclick="analyzeResume()">
+            Review my resume
+        </button>
+
+        <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel" id="results">
+
+        <div class="panel-heading">
+            <h2>Your resume review</h2>
+            <p>Here's what stands out and what could be better.</p>
+        </div>
+
+        <div class="score-section">
+            <div class="score-circle" id="score">--</div>
+            <div class="score-info">
+                <h3>Resume match score</h3>
+                <p>A guide to how closely your resume matches this job description. It is not a guarantee of selection.</p>
+            </div>
+        </div>
+
+        <div class="result-block">
+            <h3>Overall feedback</h3>
+            <p id="summary"></p>
+        </div>
+
+        <div class="result-block">
+            <h3>What you're doing well</h3>
+            <ul id="strengths"></ul>
+        </div>
+
+        <div class="result-block">
+            <h3>Skills or keywords to work on</h3>
+            <ul id="missing"></ul>
+        </div>
+
+        <div class="result-block">
+            <h3>Suggestions to improve</h3>
+            <ul id="improvements"></ul>
+        </div>
+
+        <div class="result-block">
+            <h3>Your learning roadmap</h3>
+            <ul id="roadmap"></ul>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    CareerAI · Helping you take the next step in your career.
+</footer>
+
+<script>
+async function analyzeResume() {
+
+    const resume = document.getElementById("resume").value.trim();
+    const job = document.getElementById("job").value.trim();
+
+    const button = document.getElementById("analyzeBtn");
+    const errorBox = document.getElementById("error");
+    const results = document.getElementById("results");
+
+    errorBox.textContent = "";
+
+    if (!resume || !job) {
+        errorBox.textContent =
+            "Please enter both your resume and the job description.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Reviewing your resume...";
+    results.style.display = "none";
+
+    try {
+
+        const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                resume: resume,
+                jobDescription: job
+            })
+        });
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch (parseError) {
+            console.error("Invalid server response:", responseText);
+            throw new Error("The server returned an invalid response. HTTP status: " + response.status);
+        }
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.error || "Resume analysis failed.");
+        }
+
+        // Match the exact response fields from api/analyze.js
+        const score = Number(data.matchScore);
+
+        if (!Number.isFinite(score) || score < 0 || score > 100) {
+            console.error("Unexpected API response:", data);
+            throw new Error("The server did not return a valid match score.");
+        }
+
+        // Display score
+        document.getElementById("score").textContent =
+            score + "/100";
+
+        // Display summary
+        document.getElementById("summary").textContent =
+            data.summary || "No summary available.";
+
+        // Safely display list items
+        function fillList(id, items) {
+            const list = document.getElementById(id);
+            list.innerHTML = "";
+
+            if (!Array.isArray(items) || items.length === 0) {
+                const li = document.createElement("li");
+                li.textContent = "No items available.";
+                list.appendChild(li);
+                return;
+            }
+
+            items.forEach(item => {
+                const li = document.createElement("li");
+
+                if (typeof item === "object" && item !== null) {
+                    const week = item.week || "";
+                    const task = item.task || "";
+
+                    li.textContent = week
+                        ? week + ": " + task
+                        : task || JSON.stringify(item);
+                } else {
+                    li.textContent = String(item);
+                }
+
+                list.appendChild(li);
+            });
+        }
+
+        fillList("strengths", data.strengths);
+        fillList("missing", data.missingSkills);
+        fillList("improvements", data.improvements);
+        fillList("roadmap", data.roadmap);
+
+        // Show results
+        results.style.display = "block";
+
+        results.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (err) {
+
+        console.error("CareerAI frontend error:", err);
+        errorBox.textContent = err.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Review my resume";
+
+    }
+}
+</script>
+
+</body>
+</html>
